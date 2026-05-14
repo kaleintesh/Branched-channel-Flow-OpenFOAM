@@ -1,0 +1,3 @@
+#!/bin/sh
+rm -rf [1-9]* constant/polyMesh postProcessing/
+rm -f log.* case.foam

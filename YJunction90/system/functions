@@ -1,0 +1,63 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Website:  https://openfoam.org
+    \\  /    A nd           | Version:  12
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      functions;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+inletPressure
+{
+    type            surfaceFieldValue;
+    libs            ("libfieldFunctionObjects.so");
+    writeControl    writeTime;
+    writeFields     true;
+    surfaceFormat   raw;
+    select          patch;
+    name            inlet;
+    operation       areaAverage;
+    surfaceName     inlet;
+    fields          (p);
+}
+
+outlet1Pressure
+{
+    type            surfaceFieldValue;
+    libs            ("libfieldFunctionObjects.so");
+    writeControl    writeTime;
+    writeFields     true;
+    surfaceFormat   raw;
+    select          patch;
+    name            outlet1;
+    operation       areaAverage;
+    surfaceName     outlet1;
+    fields          (p);
+}
+
+outlet2Pressure
+{
+    type            surfaceFieldValue;
+    libs            ("libfieldFunctionObjects.so");
+    writeControl    writeTime;
+    writeFields     true;
+    surfaceFormat   raw;
+    select          patch;
+    name            outlet2;
+    operation       areaAverage;
+    surfaceName     outlet2;
+    fields          (p);
+}
+
+#includeFunc patchFlowRate(patch=inlet)
+#includeFunc patchFlowRate(patch=outlet1)
+#includeFunc patchFlowRate(patch=outlet2)
+
+// ************************************************************************* //

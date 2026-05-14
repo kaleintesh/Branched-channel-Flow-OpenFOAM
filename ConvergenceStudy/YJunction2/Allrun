@@ -1,0 +1,5 @@
+#!/bin/sh
+./Allclean
+blockMesh > log.blockMesh
+simpleFoam > log.simpleFoam
+touch case.foam
